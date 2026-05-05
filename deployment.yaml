@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vpn-generator
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: vpn-generator
+  template:
+    metadata:
+      labels:
+        app: vpn-generator
+    spec:
+      containers:
+      - name: vpn-generator
+        image: pradnyak2103/vpn-generator:latest
+        ports:
+        - containerPort: 5000
